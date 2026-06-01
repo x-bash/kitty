@@ -1,0 +1,16 @@
+# shellcheck shell=dash
+___x_cmd log init kitty
+xrc:mod:lib     kitty
+
+___x_cmd_kitty___main(){
+    [ "$#" -gt 0 ]  ||      set -- --help
+    local op="$1";          shift
+    case "$op" in
+        -h|--help)          ___x_cmd help -m kitty    "$@" ;   return 0 ;;
+        init)               ___x_cmd_kitty_init       "$@" ;;
+        profile)            ___x_cmd_kitty_profile    "$@" ;;
+        record)             ___x_cmd_kitty_record     "$@" ;;
+        photo)              ___x_cmd_kitty_photo      "$@" ;;
+        *)                  N=kitty M="Unknown subcommand: $op" log:ret:64 ;;
+    esac
+}
